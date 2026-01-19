@@ -1,0 +1,127 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+    gap: 30px; /* Space between cards */
+    padding: 20px;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden; /* Keeps image corners rounded */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    /* --- The TRANSITION property --- */
+    /* Apply smooth transition to transform and box-shadow over 0.3 seconds */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* --- The HOVER effect --- */
+.product-card:hover {
+    /* Slightly lift and scale the card */
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+}
+
+.product-image-container {
+    position: relative; /* Needed for absolute positioning of the overlay */
+    width: 100%;
+    height: 200px; /* Fixed height for consistency */
+    overflow: hidden;
+}
+
+.product-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the area without distortion */
+    display: block;
+     /* --- Image Transition --- */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* --- Image HOVER effect --- */
+.product-card:hover .product-image-container img {
+    /* Slightly zoom the image on card hover */
+    transform: scale(1.1);
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Hidden by default */
+    /* --- Overlay Transition --- */
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* --- Overlay HOVER effect --- */
+.product-card:hover .product-overlay {
+    opacity: 1; /* Make overlay visible on card hover */
+}
+
+.view-details-btn {
+    background-color: #fff;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transform: translateY(20px); /* Start slightly lower */
+    opacity: 0; /* Hidden initially within the overlay */
+    /* --- Button Transition --- */
+    transition: transform 0.3s 0.1s ease-out, opacity 0.3s 0.1s ease-out; /* Delay transition slightly */
+}
+
+/* --- Button HOVER effect --- */
+.product-card:hover .view-details-btn {
+    transform: translateY(0); /* Move button into view */
+    opacity: 1; /* Make button visible */
+}
+
+.product-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.product-title {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.product-price {
+    margin: 0;
+    font-weight: bold;
+    color: #007bff; /* Blue price */
+}
+
+/* Add placeholder image styles if you don't have real images */
+img[src^="placeholder"] {
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 0.9em;
+}
+img[src="placeholder-shoe-image-1.jpg"]::after { content: "Shoe Image 1"; }
+img[src="placeholder-shoe-image-2.jpg"]::after { content: "Shoe Image 2"; }

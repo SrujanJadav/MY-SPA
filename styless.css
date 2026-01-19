@@ -1,0 +1,90 @@
+/* Navbar container */
+.navbar {
+    background-color: black;
+    padding: 10px;
+    margin: 3px;
+    display: flex; /* Use Flexbox for layout */
+    justify-content: space-between; /* Align menu to left and search bar to right */
+    align-items: center; /* Vertically center items */
+    border: 2px solid white; /* Added for visibility */
+    border-radius: 19px;
+}
+
+/* Navigation menu */
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Make the menu items horizontal */
+}
+
+.navbar li {
+    margin-right: 10px; /* Add spacing between menu items */
+}
+
+.navbar li:last-child {
+    margin-right: 0; /* Remove extra margin from the last item */
+}
+
+.navbar li a {
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding: 10px 15px;
+    transition: background-color 0.3s, color 0.3s; /* Smooth hover effect */
+}
+
+.navbar li a:hover {
+    color: aqua;
+    background-color: yellow;
+    border-radius: 4px;
+}
+
+/* Search bar */
+.search {
+    position: relative;
+    display: flex; /* Ensure the search bar is treated as a flex item */
+    align-items: center; /* Vertically center the input */
+    transform: translateX(100%); /* Initially hide the search bar by moving it off-screen to the right */
+    transition: transform 0.5s ease-in-out; /* Smooth animation */
+}
+
+.search.active {
+    transform: translateX(0); /* Move the search bar into view */
+}
+
+.navbar input {
+    border: 2px solid black;
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 16px;
+    color: black; /* Make the text color black */
+    background-color: white; /* Set a white background for better visibility */
+    outline: none; /* Remove default focus outline */
+    width: 0; /* Initially set width to 0 */
+    transition: width 0.5s ease-in-out; /* Smooth animation for width change */
+}
+
+.search.active input {
+    width: 200px; /* Set the desired width when active */
+}
+
+.navbar input::placeholder {
+    color: gray; /* Make the placeholder text gray */
+    opacity: 1; /* Ensure full visibility */
+}
+
+/* Search button */
+#search-btn {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+#search-btn:hover {
+    color: aqua; /* Change color on hover */
+}
